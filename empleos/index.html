@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empleos y pasantías para Romina</title>
+<meta name="claude:search" content="Lista amigable de empleos y pasantías de sistemas, datos, soporte y atención remota en español, presenciales en Posadas o remotos. Cada tarjeta muestra el sueldo, el lugar, por qué conviene y un botón grande para ver el aviso. Pensada para el celular, en tonos coral y verde azulado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cálida y simple, como una amiga que te pasa ofertas
+   IDEA   un tablero de anuncios con tarjetas que se leen de un vistazo
+   PICTURE la tarjeta misma, con el sueldo grande y un botón claro
+   COLOUR coral como acento, verde azulado profundo para títulos, fondo blanco
+   TYPE   Nunito, redondeada y amable, cuatro tamaños
+   LAYOUT una columna pensada para el celular, chips que se deslizan */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121a1c);--suave:light-dark(#fff1ec,#1e2a2d);--borde:light-dark(#f1ddd6,#2c3b3f);
+  --ink:light-dark(#1f2a2c,#eef3f3);--gris:light-dark(#5f6b6d,#a9b6b8);
+  --teal:light-dark(#0f5257,#7fd0cf);--coral:#ff6a4d;--coralosc:#e2502f;
+  --oro:light-dark(#fff4d6,#3a3320);--orotxt:light-dark(#7a5500,#ffd77a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.ancho{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--suave);padding:28px 0 20px}
+h1{margin:0 0 6px;font-size:clamp(28px,6vw,40px);line-height:1.1;color:var(--teal);font-weight:800;text-wrap:balance}
+.hola{margin:0;color:var(--gris);font-size:16px}
+.resumen{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.cifra{background:var(--bg);border:1px solid var(--borde);border-radius:16px;padding:10px 14px;flex:1 1 140px}
+.cifra b{display:block;font-size:26px;color:var(--teal);line-height:1.1}
+.cifra span{font-size:14px;color:var(--gris)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--borde);background:var(--bg);color:var(--ink);border-radius:999px;
+  padding:9px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.chip.activo{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.chip:focus-visible,.boton:focus-visible,.yalo:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.buscar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.buscar input[type=search]{flex:1 1 220px;border:2px solid var(--borde);border-radius:999px;padding:11px 18px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--gris);cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+main{padding:8px 0 40px}
+h2{font-size:22px;color:var(--teal);margin:26px 0 4px;font-weight:800}
+.nota{color:var(--gris);font-size:15px;margin:0 0 12px}
+.tip{background:var(--suave);border-radius:16px;padding:14px 16px;font-size:15px;margin:18px 0 0}
+.tip b{color:var(--teal)}
+.tarjeta{border:2px solid var(--borde);border-radius:20px;padding:18px;margin:12px 0;background:var(--bg);
+  transition:transform .15s ease}
+.tarjeta.top{border-color:var(--coral);box-shadow:0 6px 18px rgba(255,106,77,.15)}
+.tarjeta.ya{opacity:.5}
+@media (hover:hover){.tarjeta:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.tarjeta{transition:none}.tarjeta:hover{transform:none}}
+.etis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.eti{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--suave);color:var(--teal)}
+.eti.nuevo{background:var(--coral);color:#fff}
+.eti.millon{background:var(--oro);color:var(--orotxt)}
+.tarjeta h3{margin:0;font-size:20px;line-height:1.25;font-weight:800}
+.empresa{color:var(--gris);font-size:15px;margin:2px 0 10px}
+.fila{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0}
+.fila svg{flex:none;width:18px;height:18px;color:var(--teal)}
+.sueldo{font-size:20px;font-weight:800;color:var(--teal);margin:10px 0 4px}
+.sueldo.nodice{font-size:16px;font-weight:600;color:var(--gris)}
+.ojo{background:var(--oro);color:var(--orotxt);border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0 0}
+.motivo{color:#c0392b;font-weight:700;font-size:15px;margin:8px 0 0}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.boton{flex:1 1 220px;text-align:center;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;
+  border-radius:999px;padding:13px 18px;font-size:16px;min-height:48px}
+.boton:hover{background:var(--coralosc)}
+.yalo{border:2px solid var(--borde);background:var(--bg);color:var(--gris);border-radius:999px;padding:11px 16px;
+  font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:48px}
+.vacio{text-align:center;color:var(--gris);padding:24px 8px;background:var(--suave);border-radius:16px}
+details{margin-top:28px}
+summary{cursor:pointer;font-size:18px;font-weight:800;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.mano ul{margin:0;padding-left:20px}.mano li{margin:6px 0}.mano a{color:var(--teal);font-weight:800}
+footer{color:var(--gris);font-size:14px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <h1>Empleos y pasantías para vos</h1>
+    <p class="hola">Sistemas, datos, soporte, QA, auditoría, web y atención por chat en español. Presencial en Posadas o remoto. Revisé cada aviso por dentro: ninguno pide experiencia ni inglés. Actualizado el 15/12/2026 22:38.</p>
+    <div class="resumen" id="resumen"></div>
+    <div class="chips" id="chips">
+      <button class="chip activo" data-f="recomendadas">Las que te recomiendo</button>
+      <button class="chip" data-f="todos">Todos</button>
+      <button class="chip" data-f="pasantia">Pasantías y trainee</button>
+      <button class="chip" data-f="cerca">En Posadas</button>
+      <button class="chip" data-f="remoto">Desde casa</button>
+    </div>
+    <div class="buscar">
+      <input type="search" id="buscar" placeholder="Buscar: datos, soporte, chat..." aria-label="Buscar">
+      <label class="check">Sueldo desde $ <input type="number" id="sMin" placeholder="1000000" step="100000" min="0" style="width:130px;border:2px solid var(--borde);border-radius:999px;padding:8px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)"></label>
+      <label class="check">hasta $ <input type="number" id="sMax" placeholder="sin tope" step="100000" min="0" style="width:130px;border:2px solid var(--borde);border-radius:999px;padding:8px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)"></label>
+      <label class="check"><input type="checkbox" id="conSueldo"> Solo los que dicen el sueldo</label>
+      <label class="check"><input type="checkbox" id="verYa"> Mostrar los que ya vi</label>
+    </div>
+  </div>
+</header>
+<main class="ancho">
+  <div class="tip"><b>Un consejo:</b> en los remotos de otros países fijate siempre que dejen trabajar desde Argentina antes de postularte. En Computrabajo cargás el CV una vez y después te postulás con un toque.</div>
+  <section class="tip mano">
+    <b>Para revisar a mano</b>
+    <p style="margin:4px 0 8px">Estos sitios no se pueden leer automáticamente. Conviene mirarlos cada tanto, sobre todo entre febrero y abril, que es cuando abren las pasantías.</p>
+    <ul>
+      <li><a href="https://www.globallogic.com/hr/careers/intership-program-nextgen-latam-irc287362" target="_blank" rel="noopener">GlobalLogic NextGen</a>. Pasantías pagas de 6 meses para estudiantes de sistemas.</li>
+      <li><a href="https://misionesonline.net/etiqueta/silicon-misiones/" target="_blank" rel="noopener">Silicon Misiones</a>. Trayectos de formación en Posadas con pasantías en empresas del polo (ojo, pueden no ser pagas).</li>
+      <li><a href="https://polotic.misiones.gob.ar/" target="_blank" rel="noopener">Polo TIC Misiones</a>. Preguntá por pasantías al 0376 4484410.</li>
+    </ul>
+  </section>
+  <h2 id="titLista">Las que te recomiendo</h2>
+  <p class="nota" id="contador"></p>
+  <div id="lista"></div>
+  <details>
+    <summary id="otrasTit">Las demás: piden experiencia o inglés</summary>
+    <p class="nota">Te las dejo para que veas todo y cuánto pagan. En rojo está lo que piden.</p>
+    <div id="otras"></div>
+  </details>
+</main>
+<footer>Cada día aparecen avisos nuevos. Los que dicen "Nuevo" son de hoy. Se actualiza solo a la mañana y a la noche.</footer>
+<script>
+{
+const AVISOS = [{"id": "ct-8DB2215A5A7A5F4861373E686DCF3405", "titulo": "Mesa de Ayuda / Helpdesk — Sistema ERP Odoo", "empresa": "Aliare", "lugar": "Corrientes, Corrientes", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-mesa-de-ayuda-helpdesk-sistema-erp-odoo-home-office-en-corrientes-8DB2215A5A7A5F4861373E686DCF3405", "puntos": 32, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["edad 25 a 45"], "sueldo": "$ 1.700.000", "razones": ["paga $ 1.700.000", "es remoto", "es de lo tuyo (helpdesk, mesa de ayuda, erp)"], "recomendada": false, "problemas": ["pide 1 año de experiencia", "pide inglés"], "sueldo_pesos": 1700000.0}, {"id": "ct-64B71EEE5EAA29A461373E686DCF3405", "titulo": "Desarrollador UI/UX", "empresa": "GUAZU SEGURIDAD", "lugar": "Posadas, Misiones", "fecha": "3 de diciembre", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-desarrollador-uiux-experiencia-comprobable-en-posadas-64B71EEE5EAA29A461373E686DCF3405", "puntos": 27, "es_pasantia": false, "modalidad": "Cerca", "visto": "2026-12-07", "requisitos": ["estudios: secundaria", "edad 23 a 50"], "sueldo": "USD 2.000", "razones": ["paga USD 2.000", "es en Misiones", "es de lo tuyo (ux, ui)"], "recomendada": false, "problemas": ["pide 3 años de experiencia"], "sueldo_pesos": 2900000.0}, {"id": "ct-C99EB4EE50508DAB61373E686DCF3405", "titulo": "Agente de Servicio al cliente", "empresa": "MONTESINOS SOSA ANA GABRIELA", "lugar": "Flores, Capital Federal", "fecha": "27 de noviembre", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-servicio-al-cliente-en-flores-C99EB4EE50508DAB61373E686DCF3405", "puntos": 25, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: terciario"], "sueldo": "$ 1.500.000", "razones": ["paga $ 1.500.000", "es remoto"], "recomendada": false, "problemas": ["pide 2 años de experiencia", "pide inglés"], "sueldo_pesos": 1500000.0}, {"id": "ct-F9F239D85823B88D61373E686DCF3405", "titulo": "Consultor Funcional Implementador Odoo", "empresa": "AITIC SAS", "lugar": "Ezeiza, Buenos Aires-GBA", "fecha": "19 de noviembre", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-consultor-funcional-implementador-odoo-en-ezeiza-F9F239D85823B88D61373E686DCF3405", "puntos": 24, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: terciario"], "sueldo": "$ 2.800.000", "razones": ["paga $ 2.800.000", "es remoto", "es de lo tuyo (consultor funcional)"], "recomendada": false, "problemas": ["pide 2 años de experiencia"], "sueldo_pesos": 2800000.0}, {"id": "gob-soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote", "titulo": "Soporte y Experiencia del Alumno · Nivel 1", "empresa": "Un día menos", "lugar": "Remoto", "fecha": "10/12", "fuente": "GetOnBoard", "link": "https://www.getonbrd.com/jobs/soporte-y-experiencia-del-alumno-nivel-1-un-dia-menos-remote", "puntos": 24, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-10", "requisitos": [], "sueldo": "USD 600", "razones": ["es remoto", "es de lo tuyo (redes)"], "recomendada": true, "problemas": [], "sueldo_pesos": 870000}, {"id": "ct-35B9EAD36463E8D861373E686DCF3405", "titulo": "Agente de viajes freelance", "empresa": "AVIVA VIAJES S. A. S", "lugar": "Córdoba, Córdoba", "fecha": "Ayer", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-viajes-freelance-con-experiencia-en-cordoba-35B9EAD36463E8D861373E686DCF3405", "puntos": 22, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["edad 22 a 55"], "sueldo": "USD 10.000", "razones": ["paga USD 10.000", "es remoto"], "recomendada": false, "problemas": ["pide 1 año de experiencia"], "sueldo_pesos": 14500000.0}, {"id": "gob-sap-fi-public-cloud-uruguay-lisit-remote", "titulo": "SAP Fi Public Cloud Uruguay", "empresa": "Lisit", "lugar": "Remoto", "fecha": "20/11", "fuente": "GetOnBoard", "link": "https://www.getonbrd.com/jobs/sap-fi-public-cloud-uruguay-lisit-remote", "puntos": 18, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": [], "sueldo": "USD 2.000", "razones": ["paga USD 2.000", "es remoto", "es de lo tuyo (datos, implementacion, proyectos)"], "recomendada": false, "problemas": ["pide experiencia previa"], "sueldo_pesos": 2900000}, {"id": "ct-72BEF33012943A1161373E686DCF3405", "titulo": "Customer Success y Soporte al Cliente", "empresa": "LideRHa", "lugar": "Córdoba, Córdoba", "fecha": "Hace  4  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-customer-success-y-soporte-al-cliente-remoto-en-cordoba-72BEF33012943A1161373E686DCF3405", "puntos": 15, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: terciario", "edad 25 a 35"], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 2 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-485935DE09C8A13C61373E686DCF3405", "titulo": "Agente de Servicio al Cliente Remoto", "empresa": "Burn20 LLC", "lugar": "Bogotá, D.C., Bogotá, D.C. (Colombia)", "fecha": "Ayer", "fuente": "Computrabajo", "link": "https://co.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-servicio-al-cliente-remoto-en-bogota-dc-485935DE09C8A13C61373E686DCF3405", "puntos": 15, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: bachillerato / educación media"], "sueldo": "COP 2.100.000 (unos $ 777.000)", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 2 años de experiencia"], "sueldo_pesos": 777000.0}, {"id": "ct-683FC10AA2B98F4C61373E686DCF3405", "titulo": "Administrador/a ERP NetSuite Oraclecon integración Shopify", "empresa": "YAURIMEKA, S.L.", "lugar": "9 de Julio, Buenos Aires", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-administradora-erp-netsuite-oraclecon-integracion-shopify-totalmente-remoto-a-jornada-completa-en-9-de-julio-683FC10AA2B98F4C61373E686DCF3405", "puntos": 14, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: universitario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (erp)"], "recomendada": false, "problemas": ["pide 3 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-31742496DF7F135861373E686DCF3405", "titulo": "Informático/a – Soporte Técnico y Automatización RPA (Teletrabajo)", "empresa": "TANCRA Systems S.L.", "lugar": "Belgrano, Capital Federal", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-informaticoa-soporte-tecnico-y-automatizacion-rpa-teletrabajo-se-requiere-conocimiento-de-rpa-y-adspower-en-belgrano-31742496DF7F135861373E686DCF3405", "puntos": 14, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["edad 18 a 65"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (soporte tecnico)"], "recomendada": false, "problemas": ["pide 1 año de experiencia"], "sueldo_pesos": ""}, {"id": "ct-1F116FB26E9989F861373E686DCF3405", "titulo": "Informático/a para Soporte Técnico (Teletrabajo)", "empresa": "TANCRA Systems S.L.", "lugar": "Argentina", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-informaticoa-para-soporte-tecnico-teletrabajo-se-requiere-experiencia-en-adspower-y-rpa-en-argentina-1F116FB26E9989F861373E686DCF3405", "puntos": 14, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: secundaria"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (soporte tecnico)"], "recomendada": false, "problemas": ["pide 2 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-54435D9215D44C9F61373E686DCF3405", "titulo": "Analista mesa de ayuda", "empresa": "Ecosistemas", "lugar": "Retiro, Capital Federal", "fecha": "Hace  2  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-analista-mesa-de-ayuda-en-retiro-54435D9215D44C9F61373E686DCF3405", "puntos": 14, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: terciario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (mesa de ayuda)"], "recomendada": false, "problemas": ["pide 1 año de experiencia", "pide inglés"], "sueldo_pesos": ""}, {"id": "ct-7A9D3E199D63710361373E686DCF3405", "titulo": "Capturista de Datos y Atención Digital", "empresa": "pronamet", "lugar": "Tepotzotlán, Estado de México (México)", "fecha": "Hace  2  horas", "fuente": "Computrabajo", "link": "https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-capturista-de-datos-y-atencion-digital-en-tepotzotlan-7A9D3E199D63710361373E686DCF3405", "puntos": 14, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-09", "requisitos": ["estudios: educación media superior -bachillerato general"], "sueldo": "MXN 10.500 (unos $ 840.000)", "razones": ["es remoto", "es de lo tuyo (datos)"], "recomendada": false, "problemas": ["pide experiencia"], "sueldo_pesos": 840000.0}, {"id": "ct-C762F54375A65D5B61373E686DCF3405", "titulo": "On City selecciona Analista de Ciberseguridad", "empresa": "ON CITY", "lugar": "Santa Fe, Santa Fe", "fecha": "Hace  4  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-on-city-selecciona-analista-de-ciberseguridad-en-santa-fe-C762F54375A65D5B61373E686DCF3405", "puntos": 14, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: secundaria"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (ciberseguridad)"], "recomendada": false, "problemas": ["pide 3 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-E4AE01735901196361373E686DCF3405", "titulo": "Agente de venta acádemico Contact Center", "empresa": "SCALA OPM ARG SA", "lugar": "Retiro, Capital Federal", "fecha": "Hace  4  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-venta-academico-contact-center-en-retiro-E4AE01735901196361373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: secundaria", "edad 22 a 50"], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 3 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-F944740962A2FBE561373E686DCF3405", "titulo": "Diseñador web y branding empresa IGaming", "empresa": "SCALIFY", "lugar": "Córdoba, Córdoba", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-disenador-web-y-branding-en-cordoba-F944740962A2FBE561373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: universitario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (web)"], "recomendada": false, "problemas": ["pide 5 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-69FE12A31BB37C9861373E686DCF3405", "titulo": "Atención al cliente Ecommerce", "empresa": "ORELLANO YANINA TAMARA", "lugar": "Córdoba, Córdoba", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-atencion-al-cliente-ecommerce-home-office-en-cordoba-69FE12A31BB37C9861373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: secundaria", "edad 18 a 50"], "sueldo": "$ 350.000", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 4 años de experiencia"], "sueldo_pesos": 350000.0}, {"id": "ct-999BEC7D7DA0D07E61373E686DCF3405", "titulo": "Moderador de Contenido Remoto", "empresa": "Burn20 LLC", "lugar": "Constitución, Capital Federal", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-moderador-de-contenido-remoto-comentarios-y-dms-performance-social-en-constitucion-999BEC7D7DA0D07E61373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": [], "sueldo": "$ 860.000", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 1 año de experiencia"], "sueldo_pesos": 860000.0}, {"id": "ct-7B1F5EAFE3B351CA61373E686DCF3405", "titulo": "Agente de Viajes Independiente", "empresa": "viajainn", "lugar": "Monterrey, Nuevo León (México)", "fecha": "16 de noviembre", "fuente": "Computrabajo", "link": "https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-travel-partner-agente-de-viajes-independiente-trabajo-home-office-en-monterrey-7B1F5EAFE3B351CA61373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-09", "requisitos": [], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 1 año de experiencia"], "sueldo_pesos": ""}, {"id": "ct-097A10234BD0BE7B61373E686DCF3405", "titulo": "Customer support", "empresa": "TEEM", "lugar": "Palermo, Capital Federal", "fecha": "Hace  6  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-customer-support-remoto-en-palermo-097A10234BD0BE7B61373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-09", "requisitos": [], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 1 año de experiencia"], "sueldo_pesos": ""}, {"id": "ct-D914EE647A87D6FF61373E686DCF3405", "titulo": "Ingeniero/a de IA Generativa y Agentes (Automatización). Experto en IA generativa, IA agentica", "empresa": "FERRERI JORGE GABRIEL", "lugar": "Palermo, Capital Federal", "fecha": "Ayer", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ingenieroa-de-ia-generativa-y-agentes-automatizacion-experto-en-ia-generativa-ia-agentica-en-palermo-D914EE647A87D6FF61373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: terciario"], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide experiencia comprobable", "pide inglés"], "sueldo_pesos": ""}, {"id": "ct-B703A2E77BDC56AE61373E686DCF3405", "titulo": "Ejecutivo de atención al cliente", "empresa": "COCO MANAGED SERVICES GROUP CO S.A.S", "lugar": "Palermo, Capital Federal", "fecha": "Hace  11  horas", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivo-de-atencion-al-cliente-ventas-de-viajes-usd-350-comisiones-en-palermo-B703A2E77BDC56AE61373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": [], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 1 año de experiencia", "pide inglés"], "sueldo_pesos": ""}, {"id": "ct-127E6AF959FED6FA61373E686DCF3405", "titulo": "Ejecutivo de Atención a Clientes vía Chat y Correo", "empresa": "Pizza Leggera", "lugar": "Oaxaca de Juárez, Oaxaca (México)", "fecha": "Ayer", "fuente": "Computrabajo", "link": "https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivo-de-atencion-a-clientes-via-chat-y-correo-en-oaxaca-de-juarez-127E6AF959FED6FA61373E686DCF3405", "puntos": 12, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: educación secundaria"], "sueldo": "MXN 11.000 (unos $ 880.000)", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide experiencia"], "sueldo_pesos": 880000.0}, {"id": "ct-251FA8B43B15CFE261373E686DCF3405", "titulo": "Especialista Oracle Fusion Security", "empresa": "C&S informática s.a.", "lugar": "San Nicolás, Capital Federal", "fecha": "Ayer", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-especialista-oracle-fusion-security-en-san-nicolas-251FA8B43B15CFE261373E686DCF3405", "puntos": 10, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: universitario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (informatica)"], "recomendada": false, "problemas": ["pide experiencia", "pide inglés"], "sueldo_pesos": ""}, {"id": "ct-146EB7FAF4DDF0B361373E686DCF3405", "titulo": "desarrollador/a", "empresa": "PINEDO JULIETA SOLEDAD", "lugar": "Mar del Plata, Buenos Aires", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-desarrolladora-en-mar-del-plata-146EB7FAF4DDF0B361373E686DCF3405", "puntos": 10, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["edad 18 a 65"], "sueldo": "$ 2.000.000", "razones": ["paga $ 2.000.000", "es remoto"], "recomendada": false, "problemas": ["pide 1 año de experiencia", "pide inglés"], "sueldo_pesos": 2000000.0}, {"id": "ct-C6385675FCB0B66061373E686DCF3405", "titulo": "Consultor SAP BTP/BPA", "empresa": "C&S informática s.a.", "lugar": "San Nicolás, Capital Federal", "fecha": "Hace  4  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-consultor-sap-btpbpa-en-san-nicolas-C6385675FCB0B66061373E686DCF3405", "puntos": 10, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: terciario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (informatica)"], "recomendada": false, "problemas": ["pide 3 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-0914212FE727A8A261373E686DCF3405", "titulo": "Data Engineer / Developer, remoto internacional", "empresa": "Consultores de Empresas", "lugar": "Palermo, Capital Federal", "fecha": "Hace  6  horas", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-data-engineer-developer-remoto-internacional-en-palermo-0914212FE727A8A261373E686DCF3405", "puntos": 8, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: secundaria"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (data)"], "recomendada": false, "problemas": ["pide experiencia previa"], "sueldo_pesos": ""}, {"id": "gob-ingeniero-a-mlops-y-machine-learning-dsac-chile-remote", "titulo": "Ingeniero/a MLOps y Machine Learning", "empresa": "DSAC Chile", "lugar": "Remoto", "fecha": "07/12", "fuente": "GetOnBoard", "link": "https://www.getonbrd.com/jobs/ingeniero-a-mlops-y-machine-learning-dsac-chile-remote", "puntos": 8, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-08", "requisitos": [], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (datos, data, sql)"], "recomendada": false, "problemas": ["pide 2 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-3B151D0AB01390DA61373E686DCF3405", "titulo": "Desarrollador/a Full Stack con perfil UX/UI (Apps Mobile y Web)", "empresa": "RECREO PAIX S. R. L.", "lugar": "Flores, Capital Federal", "fecha": "Más de 30 días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-desarrolladora-full-stack-con-perfil-uxui-apps-mobile-y-web-en-flores-3B151D0AB01390DA61373E686DCF3405", "puntos": 6, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: universitario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (web, ux, ui)"], "recomendada": false, "problemas": ["pide 3 años de experiencia", "pide inglés"], "sueldo_pesos": ""}, {"id": "ct-C86FBB4FAC31F56261373E686DCF3405", "titulo": "Desarrollador/a SAP SuccessFactors Integrations", "empresa": "C&S informática s.a.", "lugar": "San Nicolás, Capital Federal", "fecha": "Hace  2  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-desarrolladora-sap-successfactors-integrations-en-san-nicolas-C86FBB4FAC31F56261373E686DCF3405", "puntos": 4, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-07", "requisitos": ["estudios: universitario"], "sueldo": "A convenir", "razones": ["es remoto", "es de lo tuyo (informatica)"], "recomendada": false, "problemas": ["pide experiencia", "pide inglés"], "sueldo_pesos": ""}, {"id": "ct-5DDFEFD5BBDEDD9961373E686DCF3405", "titulo": "On City selecciona Desarrollador RPA", "empresa": "ON CITY", "lugar": "Santa Fe, Santa Fe", "fecha": "Hace  4  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-on-city-selecciona-desarrollador-rpa-en-santa-fe-5DDFEFD5BBDEDD9961373E686DCF3405", "puntos": 0, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: secundaria"], "sueldo": "A convenir", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 3 años de experiencia"], "sueldo_pesos": ""}, {"id": "ct-D46411A25F7D45C361373E686DCF3405", "titulo": "Desarrollador .net", "empresa": "BrickellPay", "lugar": "Palermo, Capital Federal", "fecha": "Hace  4  días", "fuente": "Computrabajo", "link": "https://ar.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-desarrollador-net-junior-c-blazor-azure-en-palermo-D46411A25F7D45C361373E686DCF3405", "puntos": -3, "es_pasantia": false, "modalidad": "Remoto", "visto": "2026-12-15", "requisitos": ["estudios: terciario"], "sueldo": "$ 150.000", "razones": ["es remoto"], "recomendada": false, "problemas": ["pide 2 años de experiencia", "pide inglés"], "sueldo_pesos": 150000.0}];
+const HOY = "2026-12-15";
+let ya;
+try { ya = new Set(JSON.parse(localStorage.getItem("empleos_ya_vistos") || "[]")); } catch (e) { ya = new Set(); }
+let filtro = AVISOS.some(a => a.recomendada && !(a.problemas || []).length) ? "recomendadas" : "todos";
+const ICO = {
+  lugar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  casa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  libro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>'
+};
+function guardar() { try { localStorage.setItem("empleos_ya_vistos", JSON.stringify([...ya])); } catch (e) {} }
+function esc(t) { return String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function sinTildes(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function cap(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
+
+const buenas = AVISOS.filter(a => !(a.problemas || []).length);
+const otras = AVISOS.filter(a => (a.problemas || []).length);
+
+function resumen() {
+  const recos = buenas.filter(a => a.recomendada).length;
+  const pas = buenas.filter(a => a.es_pasantia).length;
+  const posadas = buenas.filter(a => a.modalidad === "Cerca").length;
+  const casa = buenas.filter(a => a.modalidad === "Remoto").length;
+  const nuevos = buenas.filter(a => a.visto === HOY).length;
+  const c = [[buenas.length, "sin experiencia ni inglés"], [recos, "te recomiendo"], [pas, "pasantías"], [posadas, "en Posadas"], [casa, "desde casa"]];
+  if (nuevos) c.push([nuevos, "nuevos hoy"]);
+  document.getElementById("resumen").innerHTML = c.map(([n, t]) => `<div class="cifra"><b>${n}</b><span>${t}</span></div>`).join("");
+}
+
+function tarjeta(a, conMotivo) {
+  const casa = a.modalidad === "Remoto";
+  const req = (a.requisitos || []).filter(r => !/experiencia/.test(r));
+  const exp = (a.requisitos || []).filter(r => /experiencia/.test(r));
+  const dice = a.sueldo && a.sueldo !== "A convenir";
+  return `
+  <article class="tarjeta ${a.recomendada ? "top" : ""} ${ya.has(a.id) && !conMotivo ? "ya" : ""}">
+    <div class="etis">
+      ${a.visto === HOY ? '<span class="eti nuevo">Nuevo</span>' : ""}
+      ${a.recomendada ? '<span class="eti millon">Te la recomiendo</span>' : ""}
+      ${a.es_pasantia ? '<span class="eti">Pasantía o trainee</span>' : ""}
+    </div>
+    <h3>${esc(a.titulo)}</h3>
+    <div class="empresa">${esc(a.empresa)}</div>
+    <div class="sueldo ${dice ? "" : "nodice"}">${dice ? esc(a.sueldo) + " por mes" : "No dicen el sueldo"}</div>
+    <div class="fila">${casa ? ICO.casa : ICO.lugar}<span>${casa ? "Desde casa (" + esc(a.lugar) + ")" : esc(a.lugar)}</span></div>
+    <div class="fila">${ICO.cal}<span>Publicado ${esc(String(a.fecha || "").toLowerCase())}</span></div>
+    ${req.length ? `<div class="fila">${ICO.libro}<span>${esc(cap(req.join(", ")))}</span></div>` : ""}
+    ${exp.length ? `<div class="ojo">${esc(cap(exp.join(". ")))}</div>` : ""}
+    ${a.recomendada && (a.razones || []).length && !conMotivo ? `<div class="ojo">Te la recomiendo porque ${esc(a.razones.join(", "))}.</div>` : ""}
+    ${conMotivo ? `<div class="motivo">${esc(cap(a.problemas.join(", ")))}</div>` : ""}
+    <div class="acciones">
+      <a class="boton" href="${esc(a.link)}" target="_blank" rel="noopener">Ver el aviso y postularme</a>
+      ${conMotivo ? "" : `<button class="yalo" data-id="${esc(a.id)}">${ya.has(a.id) ? "Volver a mostrar" : "Ya lo vi"}</button>`}
+    </div>
+  </article>`;
+}
+
+function pasa(a, q, verYa, conSueldo) {
+  if (filtro === "recomendadas" && !a.recomendada) return false;
+  if (filtro === "pasantia" && !a.es_pasantia) return false;
+  const min = parseFloat(document.getElementById("sMin").value) || 0;
+  if (min && a.sueldo_pesos && a.sueldo_pesos < min) return false;
+  const max = parseFloat(document.getElementById("sMax").value) || 0;
+  if (max && a.sueldo_pesos && a.sueldo_pesos > max) return false;
+  if (filtro === "cerca" && a.modalidad !== "Cerca") return false;
+  if (filtro === "remoto" && a.modalidad !== "Remoto") return false;
+  if (conSueldo && !a.sueldo_pesos) return false;
+  if (!verYa && ya.has(a.id)) return false;
+  return !q || sinTildes(a.titulo + " " + a.empresa + " " + a.lugar + " " + a.categoria).includes(q);
+}
+
+function pintar() {
+  const q = sinTildes(document.getElementById("buscar").value.trim());
+  const verYa = document.getElementById("verYa").checked;
+  const conSueldo = document.getElementById("conSueldo").checked;
+  const lista = buenas.filter(a => pasa(a, q, verYa, conSueldo));
+  const nombre = document.querySelector(".chip.activo").textContent;
+  document.getElementById("titLista").textContent = filtro === "todos" ? "Todos los trabajos" : nombre;
+  const ocultos = buenas.filter(a => ya.has(a.id)).length;
+  document.getElementById("contador").textContent =
+    (lista.length === 1 ? "1 trabajo" : lista.length + " trabajos") +
+    (ocultos && !verYa ? `. Escondí ${ocultos} que ya viste.` : ". Ninguno pide experiencia ni inglés.");
+  document.getElementById("lista").innerHTML = lista.length ? lista.map(a => tarjeta(a, false)).join("")
+    : '<p class="vacio">Por ahora no hay ninguno con este filtro. Probá con "Todos" o mirá más tarde, el bot busca a la mañana y a la noche.</p>';
+  const o = otras.filter(a => pasa(a, q, true, conSueldo));
+  document.getElementById("otrasTit").textContent = `Las demás: piden experiencia o inglés (${o.length})`;
+  document.getElementById("otras").innerHTML = o.map(a => tarjeta(a, true)).join("") || '<p class="vacio">Ninguno.</p>';
+}
+
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("activo", x === b));
+  filtro = b.dataset.f; pintar();
+});
+document.getElementById("buscar").addEventListener("input", pintar);
+document.getElementById("verYa").addEventListener("change", pintar);
+document.getElementById("conSueldo").addEventListener("change", pintar);
+document.getElementById("sMin").addEventListener("input", pintar);
+document.getElementById("sMax").addEventListener("input", pintar);
+document.getElementById("lista").addEventListener("click", e => {
+  const b = e.target.closest(".yalo"); if (!b) return;
+  ya.has(b.dataset.id) ? ya.delete(b.dataset.id) : ya.add(b.dataset.id); guardar(); pintar();
+});
+document.querySelectorAll(".chip").forEach(x => x.classList.toggle("activo", x.dataset.f === filtro));
+if (!buenas.length) document.querySelector("details").open = true;
+resumen();
+pintar();
+}
+</script>
+</body>
+</html>
